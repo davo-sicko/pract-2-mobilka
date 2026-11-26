@@ -1,16 +1,18 @@
-# practical_work_2
+# Практическая работа 2
 
-A new Flutter project.
+Flutter-приложение для создания и управления заметками. Заметки можно добавлять, редактировать, просматривать, отмечать как важные и удалять. Сетевые запросы к API Ninjas позволяют добавить в заметку случайный факт или шутку.
 
-## Getting Started
+## Запуск
 
-This project is a starting point for a Flutter application.
+Для сетевых запросов используется API-ключ API Ninjas, указанный в `lib/core/api_client.dart`. Запуск:
 
-A few resources to get you started if this is your first Flutter project:
+```powershell
+flutter run
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Сеть и зависимости
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Dio выполняет запросы к API Ninjas.
+- `AuthInterceptor` добавляет API-ключ в заголовок `X-Api-Key`.
+- `PrettyDioLogger` выводит сведения о запросах и ответах без записи заголовков с ключом.
+- GetIt регистрирует клиент Dio и сервисы приложения.

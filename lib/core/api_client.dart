@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
-const String apiKey = 'Y7Hca5fNCxYbCJ8PRwnZDdEwdY2s0ljhy09id4NC';
+const String apiKey = '6rrzprsjD9DGj1i892ZpX8xJHLvRQGMe0WvMTNjq';
 
 class AuthInterceptor extends Interceptor {
   final String token;
@@ -10,7 +10,10 @@ class AuthInterceptor extends Interceptor {
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    options.headers['X-Api-Key'] = token;
+    if (token.trim().isNotEmpty) {
+      options.headers['X-Api-Key'] = token;
+    }
+
     handler.next(options);
   }
 }
@@ -27,7 +30,7 @@ Dio createDio() {
   dio.interceptors.addAll([
     AuthInterceptor(apiKey),
     PrettyDioLogger(
-      requestHeader: true,
+      requestHeader: false,
       requestBody: true,
       responseBody: true,
       responseHeader: false,
